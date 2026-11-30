@@ -1,0 +1,168 @@
+%!TEX TS-program = lualatex
+%!TEX encoding = UTF-8 Unicode
+% Awesome CV LaTeX Template for CV/Resume
+% Migrated from old/Awesome-CV/resume_eng.tex to the new template.
+%
+% Build from the repository root with: latexmk resume-NUD.tex
+
+
+%-------------------------------------------------------------------------------
+% CONFIGURATIONS
+%-------------------------------------------------------------------------------
+% A4 paper size by default, use 'letterpaper' for US letter
+\documentclass[11pt, a4paper]{awesome-cv}
+
+% Configure page margins with geometry
+\geometry{left=1.4cm, top=.7cm, right=1.4cm, bottom=1.0cm, footskip=.4cm}
+
+%-------------------------------------------------------------------------------
+% COMPACT SPACING OVERRIDES
+%-------------------------------------------------------------------------------
+% Tighter line spacing (default is 1.0)
+\linespread{0.94}
+
+% Allow extra line-breaking tolerance so long paper titles don't overflow
+\emergencystretch=1.5em
+
+% Tighter paragraph spacing inside cvparagraph blocks
+\setlength{\parskip}{0.35em}
+
+% Less vertical space above section titles and between title and content
+\renewcommand{\acvSectionTopSkip}{1.2mm}
+\renewcommand{\acvSectionContentTopSkip}{1.0mm}
+
+% Compact itemize lists (publications, recent submissions, talks, activities)
+\setlist[itemize]{nosep, topsep=1pt, partopsep=0pt, parsep=0pt, itemsep=0pt, leftmargin=2ex}
+% Compact numbered lists for paper lists
+\setlist[enumerate]{nosep, topsep=1pt, partopsep=0pt, parsep=0pt, itemsep=0pt, leftmargin=3.2ex, labelsep=.5ex}
+
+% Slightly smaller section titles (16pt -> 14pt) and header name (32pt -> 28pt)
+\renewcommand*{\sectionstyleface}[1]{{\fontsize{14pt}{1em}\bodyfont\bfseries #1}}
+\renewcommand*{\headerfirstnamestyle}[1]{{\fontsize{28pt}{1em}\headerfontlight\color{graytext} #1}}
+\renewcommand*{\headerlastnamestyle}[1]{{\fontsize{28pt}{1em}\headerfont\bfseries\color{text} #1}}
+
+% Less trailing space after cvparagraph blocks (2mm -> 1mm)
+\makeatletter
+\renewenvironment{cvparagraph}{%
+  \vspace{\acvSectionContentTopSkip}%
+  \vspace{-3mm}%
+  \paragraphstyle
+}{%
+  \par
+  \vspace{1mm}%
+}
+
+% Tighter spacing around each cventry (-2.0mm -> -2.6mm) and cvitems (1.0mm -> 0.3mm)
+\renewcommand*{\cventry}[5]{%
+  \vspace{-2.6mm}
+  \setlength\tabcolsep{0pt}
+  \setlength{\extrarowheight}{0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
+    \ifempty{#2#3}
+      {\entrypositionstyle{#1} & \entrydatestyle{#4} \\}
+      {\entrytitlestyle{#2} & \entrylocationstyle{#3} \\
+      \entrypositionstyle{#1} & \entrydatestyle{#4} \\}
+    \ifstrempty{#5}
+      {}
+      {\multicolumn{2}{L{\textwidth}}{\descriptionstyle{#5}} \\}
+  \end{tabular*}%
+}
+\renewenvironment{cvitems}{%
+  \vspace{-4.0mm}
+  \begin{justify}
+  \begin{itemize}[leftmargin=2ex, nosep, noitemsep]
+    \setlength{\parskip}{0pt}
+    \renewcommand{\labelitemi}{\bullet}
+}{%
+  \end{itemize}
+  \end{justify}
+  \vspace{0.3mm}
+}
+\makeatother
+
+% Color for highlights
+% Awesome Colors: awesome-emerald, awesome-skyblue, awesome-red, awesome-pink, awesome-orange
+%                 awesome-nephritis, awesome-concrete, awesome-darknight
+\colorlet{awesome}{awesome-skyblue}
+% Uncomment if you would like to specify your own color
+% \definecolor{awesome}{HTML}{3E6D9C}
+
+% Colors for text
+% Uncomment if you would like to specify your own color
+% \definecolor{darktext}{HTML}{414141}
+% \definecolor{text}{HTML}{333333}
+% \definecolor{graytext}{HTML}{5D5D5D}
+% \definecolor{lighttext}{HTML}{999999}
+% \definecolor{sectiondivider}{HTML}{5D5D5D}
+
+% Set false if you don't want to highlight section with awesome color
+\setbool{acvSectionColorHighlight}{true}
+
+% If you would like to change the social information separator from a pipe (|) to something else
+\renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
+
+
+%-------------------------------------------------------------------------------
+%	PERSONAL INFORMATION
+%	Comment any of the lines below if they are not required
+%-------------------------------------------------------------------------------
+% Available options: circle|rectangle,edge/noedge,left/right
+%\photo[rectangle,edge,right]{photo}
+\name{Rui}{Li}
+\position{Assistant Researcher{\enskip\cdotp\enskip}Pengcheng National Laboratory, Shenzhen}
+\address{Pengcheng National Laboratory, Shenzhen, China}
+
+\mobile{(+86) 18688710633}
+\email{lir01@pcl.ac.cn}
+\homepage{https://www.arthurlirui.com}
+\github{arthurlirui}
+%\linkedin{arthurlirui}
+\orcid{0000-0001-5332-2167}
+% \gitlab{gitlab-id}
+% \stackoverflow{SO-id}{SO-name}
+% \twitter{@twit}
+% \skype{skype-id}
+% \reddit{reddit-id}
+% \medium{madium-id}
+% \googlescholar{googlescholar-id}{name-to-display}
+%% \firstname and \lastname will be used
+% \googlescholar{googlescholar-id}{}
+% \extrainfo{extra information}
+
+% \quote{``Be the change that you want to see in the world."}
+
+
+%-------------------------------------------------------------------------------
+\begin{document}
+
+% Print the header with above personal information
+% Give optional argument to change alignment(C: center, L: left, R: right)
+\makecvheader[C]
+
+% Print the footer with 3 arguments(<left>, <center>, <right>)
+% Leave any of these blank if they are not needed
+\makecvfooter
+  {\today}
+  {Rui Li~~~·~~~Curriculum Vitae}
+  {\thepage}
+
+
+%-------------------------------------------------------------------------------
+%	CV/RESUME CONTENT
+%	Each section is imported separately, open each file in turn to modify content
+%-------------------------------------------------------------------------------
+\input{resume-NUD/summary.tex}
+\input{resume-NUD/education.tex}
+\input{resume-NUD/experience.tex}
+\input{resume-NUD/publications.tex}
+\input{resume-NUD/recent-submissions.tex}
+\input{resume-NUD/major-projects.tex}
+\input{resume-NUD/entrepreneurship.tex}
+\input{resume-NUD/invited-talks.tex}
+\input{resume-NUD/student-mentoring.tex}
+\input{resume-NUD/skills.tex}
+\input{resume-NUD/activities.tex}
+
+
+%-------------------------------------------------------------------------------
+\end{document}

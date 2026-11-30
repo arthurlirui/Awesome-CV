@@ -25,3 +25,6 @@
 *.DS_Store
 
 /old
+
+### Private data (internal patent export, do not publish)
+/data/
