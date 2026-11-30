@@ -87,30 +87,39 @@
 \defaultfontfeatures{
   Renderer=HarfBuzz,
 }
-\setmainfont{Source Sans 3}[
-  UprightFont=*,
-  ItalicFont=* Italic,
-  BoldFont=* Bold,
-  BoldItalicFont=* Bold Italic,
-  FontFace={l}{n}{Font=* Light},
-  FontFace={l}{it}{Font=* Light Italic},
-]
-\setsansfont{Source Sans 3}[
-  UprightFont=*,
-  ItalicFont=* Italic,
-  BoldFont=* Bold,
-  BoldItalicFont=* Bold Italic,
-  FontFace={l}{n}{Font=* Light},
-  FontFace={l}{it}{Font=* Light Italic},
-]
-\newfontfamily\roboto{Roboto}[
-  UprightFont=*,
-  ItalicFont=* Italic,
-  BoldFont=* Bold,
-  BoldItalicFont=* Bold Italic,
-  FontFace={l}{n}{Font=* Light},
-  FontFace={l}{it}{Font=* Light Italic},
-]
+\IfFontExistsTF{Source Sans 3}{%
+  \setmainfont{Source Sans 3}[
+    UprightFont=*,
+    ItalicFont=* Italic,
+    BoldFont=* Bold,
+    BoldItalicFont=* Bold Italic,
+    FontFace={l}{n}{Font=* Light},
+    FontFace={l}{it}{Font=* Light Italic},
+  ]
+  \setsansfont{Source Sans 3}[
+    UprightFont=*,
+    ItalicFont=* Italic,
+    BoldFont=* Bold,
+    BoldItalicFont=* Bold Italic,
+    FontFace={l}{n}{Font=* Light},
+    FontFace={l}{it}{Font=* Light Italic},
+  ]
+}{%
+  % Fall back to the engine's default fonts when Source Sans 3 is unavailable.
+}
+\IfFontExistsTF{Roboto}{%
+  \newfontfamily\roboto{Roboto}[
+    UprightFont=*,
+    ItalicFont=* Italic,
+    BoldFont=* Bold,
+    BoldItalicFont=* Bold Italic,
+    FontFace={l}{n}{Font=* Light},
+    FontFace={l}{it}{Font=* Light Italic},
+  ]
+}{%
+  % Fall back to the default sans family when Roboto is unavailable.
+  \newcommand*{\roboto}{\sffamily}
+}
 % Needed for the photo ID
 \RequirePackage[skins]{tcolorbox}
 % Needed to deal a paragraphs
