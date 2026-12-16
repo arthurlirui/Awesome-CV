@@ -1,0 +1,164 @@
+%!TEX TS-program = lualatex
+%!TEX encoding = UTF-8 Unicode
+% Awesome CV LaTeX Template for Cover Letter
+%
+% Build from the repository root with: latexmk coverletter-NUD.tex
+
+
+%-------------------------------------------------------------------------------
+% CONFIGURATIONS
+%-------------------------------------------------------------------------------
+\documentclass[11pt, a4paper]{awesome-cv}
+
+% Configure page margins with geometry
+\geometry{left=1.5cm, top=.4cm, right=1.5cm, bottom=.7cm, footskip=.6cm}
+
+% Letter body: block paragraphs (no indent, gap between paragraphs)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.5em}
+
+% Compact spacing for a one-page letter
+\linespread{0.95}
+\emergencystretch=1.5em
+\renewcommand{\acvSectionTopSkip}{0.9mm}
+\renewcommand{\acvSectionContentTopSkip}{0.6mm}
+
+% Smaller header name (32pt -> 28pt, matching resume-NUD.tex)
+\renewcommand*{\headerfirstnamestyle}[1]{{\fontsize{28pt}{1em}\headerfontlight\color{graytext} #1}}
+\renewcommand*{\headerlastnamestyle}[1]{{\fontsize{28pt}{1em}\headerfont\bfseries\color{text} #1}}
+
+% Tighter letter blocks (section gaps, title block, closing block)
+\makeatletter
+% Letter body line spacing (slightly tighter than the default 1.4em)
+\renewcommand*{\lettertextstyle}{\fontsize{10pt}{1.17em}\bodyfontlight\upshape\color{graytext}}
+\renewcommand{\lettersection}[1]{%
+  \par\addvspace{1.3ex}
+  \phantomsection{}
+  \lettersectionstyle{#1}
+  \color{sectiondivider}\vhrulefill{0.9pt}
+  \par\nobreak\addvspace{0.4ex}
+  \lettertextstyle
+}
+\renewcommand*{\makelettertitle}{%
+  \vspace{2mm}
+  \setlength\tabcolsep{0pt}
+  \setlength{\extrarowheight}{0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
+    \recipienttitlestyle{\@recipientname} & \letterdatestyle{\@letterdate}
+  \end{tabular*}
+  \begin{singlespace}
+    \recipientaddressstyle{\@recipientaddress} \\
+  \end{singlespace}
+  \ifthenelse{\isundefined{\@lettertitle}}
+    {}
+    {\lettertitlestyle{\@lettertitle} \\}
+  \lettertextstyle{\@letteropening}
+}
+\renewcommand*{\makeletterclosing}{%
+  \vspace{1.2mm}
+  \lettertextstyle{\@letterclosing} \\[2.2ex]
+  \letternamestyle{\@firstname\ \@lastname} \\[0.7ex]
+  \letterenclosurestyle{\@letterenclname: \@letterenclosure}%
+}
+\makeatother
+
+% Color for highlights
+\colorlet{awesome}{awesome-skyblue}
+
+% Colors for text
+% \definecolor{darktext}{HTML}{414141}
+% \definecolor{text}{HTML}{333333}
+% \definecolor{graytext}{HTML}{5D5D5D}
+% \definecolor{lighttext}{HTML}{999999}
+% \definecolor{sectiondivider}{HTML}{5D5D5D}
+
+\setbool{acvSectionColorHighlight}{true}
+
+% If you would like to change the social information separator from a pipe (|) to something else
+\renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
+
+
+%-------------------------------------------------------------------------------
+%	PERSONAL INFORMATION
+%-------------------------------------------------------------------------------
+\name{Rui}{Li}
+\position{Assistant Researcher{\enskip\cdotp\enskip}Pengcheng National Laboratory, Shenzhen}
+\address{Pengcheng National Laboratory, Shenzhen, China}
+
+\mobile{(+86) 18688710633}
+\email{lir01@pcl.ac.cn}
+\homepage{https://www.arthurlirui.com}
+\github{arthurlirui}
+\googlescholar{P6gAcSsAAAAJ}{Rui Li}
+
+
+%-------------------------------------------------------------------------------
+%	LETTER INFORMATION
+%-------------------------------------------------------------------------------
+\recipient
+  %{President Victor Van der Chijs\newline National University of Dubai (Ref. 8761)}
+  {National University of Dubai (Ref. 8761)}
+  {c/o Perrett Laver Daniel Munks \enskip\cdotp\enskip Ellie Beveridge \enskip\cdotp\enskip Emma Stone}
+\letterdate{December 16, 2026}
+\lettertitle{Application for Founding Faculty}
+\letteropening{Dear Members of the Search Committee,}
+\letterclosing{Sincerely,}
+\letterenclosure[Attached]{Curriculum Vitae}
+
+
+%-------------------------------------------------------------------------------
+\begin{document}
+
+% Print the header with above personal information
+\makecvheader[R]
+
+% Affiliation logo strip (institutions I have worked or studied at)
+% Equal-width logos, right-aligned; wordmarks are vertically centered on the seals' height
+\noindent\makebox[\textwidth][r]{%
+  \href{https://www.pengchenglab.ac.cn}{\includegraphics[width=.9cm]{logos/pcl.jpg}}\hspace{1.4em}%
+  \href{https://www.kaust.edu.sa}{\raisebox{.5\dimexpr .9cm-\height}{\includegraphics[width=.9cm]{logos/kaust.jpg}}}\hspace{1.4em}%
+  \href{https://www.ustc.edu.cn}{\includegraphics[width=.9cm]{logos/ustc.jpg}}\hspace{1.4em}%
+  \href{https://www.xidian.edu.cn}{\includegraphics[width=.9cm]{logos/xidian.jpg}}\hspace{1.4em}%
+  \href{https://www.sony.com}{\raisebox{.5\dimexpr .9cm-\height}{\includegraphics[width=.9cm]{logos/sony.jpg}}}\hspace{1.4em}%
+  % Sadeem: no link yet, official site unverified
+  \raisebox{.5\dimexpr .9cm-\height}{\includegraphics[width=.9cm]{logos/sadeem.jpg}}\hspace{1.4em}%
+  \href{https://www.hkust.edu.hk}{\raisebox{.5\dimexpr .9cm-\height}{\includegraphics[width=.9cm]{logos/hkust.jpg}}}\hspace{1.4em}%
+  \href{https://www.dji.com}{\raisebox{.5\dimexpr .9cm-\height}{\includegraphics[width=.9cm]{logos/dji.jpg}}}%
+}
+\vspace{1.2mm}
+
+% Print the footer with 3 arguments(<left>, <center>, <right>)
+\makecvfooter
+  {\today}
+  {Rui Li~~~·~~~Cover Letter}
+  {}
+
+% Print the title with above letter information
+\makelettertitle
+
+%-------------------------------------------------------------------------------
+%	LETTER CONTENT
+%-------------------------------------------------------------------------------
+\begin{cvletter}	
+Dear Members of the Search Committee,
+
+I am writing to apply for the Founding Faculty position at the National University of Dubai (Ref. 8761). My work sits where top-venue research becomes working systems: papers, patents, products, and a venture now taking shape around city-scale simulation. I am currently an Assistant Researcher (equivalent to Assistant Professor) and Ph.D. Advisor at Pengcheng National Laboratory in Shenzhen. I received my Ph.D. from KAUST in 2023 under Prof.Dr.Wolfgang Heidrich. I spent seven years studying and working in Saudi Arabia, so I know the Gulf research landscape firsthand. NUD's emphasis on transdisciplinary research, industry partnership, and venture creation matches the way I already work. My intended institute is Future Cities and Communities, where my work on city-scale 3D reconstruction and digital twins fits its digital cities and simulation agenda. It also connects naturally to Future Industries and Engineering.
+
+My academic work is concentrated in top venues. My work from my doctoral studies and from my time as a Ph.D. advisor has appeared at SIGGRAPH, SIGGRAPH Asia, ECCV, ICCV, and AAAI, including two ACM Transactions on Graphics papers at SIGGRAPH and SIGGRAPH Asia. I remain active at the research front and continue to publish as a primary author. My research covers computer graphics, computational imaging, and wireless systems, with a focus on digital twins and simulation for future cities and networks, built on real-time 3D reconstruction and neural rendering. At Pengcheng National Laboratory, I am a Sub-PI on two National Science and Technology Major Projects with combined budgets of CNY 88 million, about USD 12 million. I have contributed to proposal development, project delivery, and coordination across teams. I lead the immersive communication and dynamic 3D reconstruction work for the Tbps mobile communications project, and the real-time digital twin system for the terahertz communication and sensing integration project. I hold two granted US patents and filed eleven Chinese patent applications in 2025.
+
+I have always cared whether research works outside the lab. At DJI, I built the first-generation real-time drone tracking system that shipped in the Phantom 4 and Mavic series, with cumulative sales of more than 300,000 units. At SONY, I worked on 3D reconstruction with RGB-NIR cameras, using the near-infrared channel to assist reconstruction. At Sadeem in Jeddah, I built infrared and ultrasonic sensing hardware for vehicle and flood detection. This was early IoT infrastructure for urban climate resilience. In parallel, I keep several systems running: a multi-agent AI system that writes submission-ready research manuscripts, an AI-driven quantitative trading system running live across centralized and decentralized exchanges, and full-stack AI platforms for art and education. The startup I am developing is a city-level simulation and digital twin platform for robotics. It grew out of an open-source research testbed of photorealistic scene reconstruction, real robot models, and swarm-network simulation. I am shaping it into a venture for city-scale robot testing and embodied-AI training, with Dubai's robotics and logistics sectors as its natural first market. This venture work is not a side interest. It is how I test research against users, constraints, and markets, and it has taught me what industry partnerships actually require. %Demos are available at citysim.arthurlirui.com and game.arthurlirui.com.
+
+Teaching and mentoring are central to what I would do at NUD. As a Ph.D. advisor at Pengcheng National Laboratory, I supervise doctoral students with partner universities, all achieve first-author paper at top-tier conference. 
+%Their first-author papers have been accepted at AAAI 2027, ECCV 2026, ICME 2026, and ICIP 2025. 
+I have taught Stochastic Processes at KAUST and Signals and Systems at USTC. I am ready to teach traditional ECE courses such as these, and I am also ready to lead project-based courses. For example, I can guide student teams to build entrepreneurship demos with AI, or lead research groups through complex venture projects from idea to delivery. My approach is to give students a solid foundation in the standard body of knowledge, then use research projects to teach them how to solve real problems with AI systems and how to keep learning beyond any textbook or course. The platforms I build, from an immersive painting-tour application to an AI-driven historical wargame sandbox, exist for this purpose. I believe knowledge earned from real problems stays with you and keeps growing. What you learn solving one problem often helps you later with another that seems hard and confusing.
+
+I can also help NUD from day one with the practical infrastructure a new institute needs. I have set up and maintained GPU workstations, lab servers, storage, and networking for my projects. I have built and deployed public demo and project websites. At NUD, I am ready to help establish research computing infrastructure, reproducible software and data practices, public-facing demo platforms, and the operational routines that let a new institute run. I joined Pengcheng National Laboratory when it was a young national laboratory and helped stand up new research directions, teams, and platforms. I would do the same at NUD.
+
+At NUD, I would establish a research program in city-scale digital twins and embodied AI, connecting Future Cities and Communities with Future Industries and Engineering and extending toward AI-native finance. I would also help design project-based programs in which student teams deliver deployable systems with Dubai's logistics, infrastructure, and media industries. Building a university from the ground up is, as President Van der Chijs has observed, an exceptionally rare opportunity. It is also the mode in which I work best. I am not looking for a conventional faculty seat. I am looking for a place where I can help build the institution from the start. I would welcome a confidential conversation about how I can contribute to NUD's founding institutes. Thank you for your consideration.
+\end{cvletter}
+
+%-------------------------------------------------------------------------------
+% Print the closing, signature and enclosures with above letter information
+\makeletterclosing
+
+\end{document}
