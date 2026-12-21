@@ -11,14 +11,18 @@
 \documentclass[11pt, a4paper]{awesome-cv}
 
 % Configure page margins with geometry
-\geometry{left=1.5cm, top=.4cm, right=1.5cm, bottom=.7cm, footskip=.6cm}
+\geometry{left=1.5cm, top=.3cm, right=1.5cm, bottom=.6cm, footskip=.6cm}
+
+% All text in black (default template colors are gray/darkgray)
+\colorlet{text}{black}
+\colorlet{graytext}{black}
 
 % Letter body: block paragraphs (no indent, gap between paragraphs)
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{.5em}
+\setlength{\parskip}{.3em}
 
 % Compact spacing for a one-page letter
-\linespread{0.95}
+\linespread{0.93}
 \emergencystretch=1.5em
 \renewcommand{\acvSectionTopSkip}{0.9mm}
 \renewcommand{\acvSectionContentTopSkip}{0.6mm}
@@ -30,13 +34,15 @@
 % Tighter letter blocks (section gaps, title block, closing block)
 \makeatletter
 % Letter body line spacing (slightly tighter than the default 1.4em)
-\renewcommand*{\lettertextstyle}{\fontsize{10pt}{1.17em}\bodyfontlight\upshape\color{graytext}}
+\renewcommand*{\lettertextstyle}{\fontsize{10pt}{1.09em}\bodyfontlight\upshape\color{graytext}}
+% Smaller letter section headings (default 14pt)
+\renewcommand*{\lettersectionstyleface}[1]{{\fontsize{11pt}{1em}\bodyfont\bfseries #1}}
 \renewcommand{\lettersection}[1]{%
-  \par\addvspace{1.3ex}
+  \par\addvspace{0.8ex}
   \phantomsection{}
   \lettersectionstyle{#1}
   \color{sectiondivider}\vhrulefill{0.9pt}
-  \par\nobreak\addvspace{0.4ex}
+  \par\nobreak\addvspace{0.25ex}
   \lettertextstyle
 }
 \renewcommand*{\makelettertitle}{%
@@ -46,18 +52,20 @@
   \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
     \recipienttitlestyle{\@recipientname} & \letterdatestyle{\@letterdate}
   \end{tabular*}
-  \begin{singlespace}
-    \recipientaddressstyle{\@recipientaddress} \\
-  \end{singlespace}
+  \ifx\@recipientaddress\@empty\else
+    \begin{singlespace}
+      \recipientaddressstyle{\@recipientaddress} \\
+    \end{singlespace}
+  \fi
   \ifthenelse{\isundefined{\@lettertitle}}
     {}
-    {\lettertitlestyle{\@lettertitle} \\}
+    {\vspace{1.6mm}\lettertitlestyle{\@lettertitle}\par\vspace{1.8mm}}
   \lettertextstyle{\@letteropening}
 }
 \renewcommand*{\makeletterclosing}{%
-  \vspace{1.2mm}
-  \lettertextstyle{\@letterclosing} \\[2.2ex]
-  \letternamestyle{\@firstname\ \@lastname} \\[0.7ex]
+  \vspace{0.8mm}
+  \lettertextstyle{\@letterclosing} \\[2ex]
+  \letternamestyle{\@firstname\ \@lastname} \\[0.3ex]
   \letterenclosurestyle{\@letterenclname: \@letterenclosure}%
 }
 \makeatother
@@ -81,9 +89,9 @@
 %-------------------------------------------------------------------------------
 %	PERSONAL INFORMATION
 %-------------------------------------------------------------------------------
-\name{Rui}{Li}
-\position{Assistant Researcher{\enskip\cdotp\enskip}Pengcheng National Laboratory, Shenzhen}
-\address{Pengcheng National Laboratory, Shenzhen, China}
+\name{Dr. Rui Li}{}
+\position{Assistant Researcher{\enskip\cdotp\enskip}Pengcheng National Laboratory (PCNL)}
+\address{Building 3, Shibilong Campus, Pengcheng Laboratory, Shenzhen, China}
 
 \mobile{(+86) 18688710633}
 \email{lir01@pcl.ac.cn}
@@ -96,12 +104,12 @@
 %	LETTER INFORMATION
 %-------------------------------------------------------------------------------
 \recipient
-  %{President Victor Van der Chijs\newline National University of Dubai (Ref. 8761)}
-  {National University of Dubai (Ref. 8761)}
-  {c/o Perrett Laver Daniel Munks \enskip\cdotp\enskip Ellie Beveridge \enskip\cdotp\enskip Emma Stone}
-\letterdate{December 16, 2026}
+  %{Members of the Search Committee\newline National University of Dubai (Ref. 8761)}
+  {National University of Dubai (Ref. 8761)} {}
+  %{c/o Perrett Laver Daniel Munks \enskip\cdotp\enskip Ellie Beveridge \enskip\cdotp\enskip Emma Stone}
+\letterdate{December 21, 2026}
 \lettertitle{Application for Founding Faculty}
-\letteropening{Dear Members of the Search Committee,}
+\letteropening{Dear President Van der Chijs, Members of the Board of Trustees, and Members of the Search Committee,}
 \letterclosing{Sincerely,}
 \letterenclosure[Attached]{Curriculum Vitae}
 
@@ -139,20 +147,23 @@
 %	LETTER CONTENT
 %-------------------------------------------------------------------------------
 \begin{cvletter}	
-I am writing to apply for the Founding Faculty position at the National University of Dubai (Ref. 8761). My work sits where top-venue research becomes working systems: papers, patents, products, and a venture now taking shape around city-scale simulation. I am currently an Assistant Researcher (equivalent to Assistant Professor) and Ph.D. Advisor at Pengcheng National Laboratory in Shenzhen. I received my Ph.D. from KAUST in 2023 under Prof.Dr.Wolfgang Heidrich. I spent seven years studying and working in Saudi Arabia, so I know the Gulf research landscape firsthand. NUD's emphasis on transdisciplinary research, industry partnership, and venture creation matches the way I already work. My intended institute is Future Cities and Communities, where my work on city-scale 3D reconstruction and digital twins fits its digital cities and simulation agenda. 
+I am writing to apply for the Founding Faculty position at the National University of Dubai, with Future Cities and Communities as my intended institute. The current appointment is Assistant Researcher (equivalent to Assistant Professor) and Ph.D. Advisor at Pengcheng National Laboratory (PCNL) in Shenzhen. Ph.D. training was completed in \textbf{KAUST}'s \textbf{Electrical and Computer Engineering (ECE)} program in 2023 under \textbf{Prof.Dr.Wolfgang Heidrich}. Research focuses on real-time 3D reconstruction, immersive communication, and city-scale digital twins, spanning computer graphics, computer vision, and wireless communication systems. The resulting profile combines frontier research with industry and venture experience, teaching and doctoral supervision, and hands-on experimental lab building.
 
-My academic work is concentrated in top venues. My work from my doctoral studies and from my time as a Ph.D. advisor has appeared at SIGGRAPH, SIGGRAPH Asia, ECCV, ICCV, and AAAI, including two ACM Transactions on Graphics papers at SIGGRAPH and SIGGRAPH Asia. I remain active at the research front and continue to publish as a primary author. My research covers computer graphics, computational imaging, and wireless systems, with a focus on digital twins and simulation for future cities and networks, built on real-time 3D reconstruction and neural rendering. At Pengcheng National Laboratory, I am a Sub-PI on two National Science and Technology Major Projects with combined budgets of CNY 88 million, about USD 12 million. I have contributed to proposal development, project delivery, and coordination across teams. I lead the immersive communication and dynamic 3D reconstruction work for the Tbps mobile communications project, and the real-time digital twin system for the terahertz communication and sensing integration project. I hold two granted US patents and filed eleven Chinese patent applications in 2025.
+The publication record demonstrates a consistent ability to publish at top venues. Papers from doctoral studies and Ph.D. advising have appeared at SIGGRAPH, SIGGRAPH Asia, ECCV, ICCV, CVPR, AAAI, ICME, and ICASSP, including papers in ACM Transactions on Graphics. Research spans computer graphics, computational imaging, and wireless systems, with a focus on efficient 3D reconstruction, neural rendering, computed tomography, and immersive communication. At Pengcheng National Laboratory, the appointment includes serving as Sub-PI on two National Science and Technology Major Projects with combined budgets of approximately USD 12 million. Hands-on experience covers proposal writing, project defense, project operation, and cross-team coordination. Experience also includes preparing demo systems and presenting them to government officials. Current responsibilities include leading the research team for real-time 3D environment and human reconstruction and for physics-based simulation of wireless scenes. The planned extension is to city-scale full-information physical modeling and simulation. With the current projects scheduled to conclude by the end of 2027, the search for a new long-term research opportunity is timely.
 
-I have always cared whether research works outside the lab. At DJI, I built the first-generation real-time drone tracking system that shipped in the Phantom 4 and Mavic series, with cumulative sales of more than 300,000 units. At SONY, I worked on 3D reconstruction with RGB-NIR cameras, using the near-infrared channel to assist reconstruction. At Sadeem in Jeddah, I built infrared and ultrasonic sensing hardware for vehicle and flood detection. This was early IoT infrastructure for urban climate resilience. In parallel, I maintain several multi-agent Auto-Research systems, AI-driven trading system across centralized and decentralized exchanges, and AI platforms for art education. I am also developing a city-level simulation and digital twin platform for robotics, built on an open-source photo-realistic scene reconstruction, real robot models, and wireless-network simulation. Going forward, I intend to continue developing these systems and use them to prototype and validate approaches to future city development and management. %I am shaping it into a venture for city-scale robot testing and embodied-AI training, with Dubai's robotics and logistics sectors as its first market. This is not a side interest. It is how I test research against users, constraints, and markets, and what has taught me what industry partnerships require. %Demos are available at citysim.arthurlirui.com and game.arthurlirui.com.
+Industry experience and startup building have always shaped how I approach research. On the industry side, work at \textbf{DJI} and \textbf{HKUST Robotics Institute} on computer vision for drones produced the first-generation real-time tracking system that shipped in the Phantom 4 and Mavic series; work at \textbf{SONY} on advanced camera imaging included 3D reconstruction with RGB-NIR cameras; and work at \textbf{Sadeem} in Jeddah delivered the first-generation wireless IoT flood detection system for urban climate resilience. On the venture side, several self-driven projects build on Pengcheng Cloudbrain's supercomputing and large-model services. These cover \textbf{AI for Science} and Auto-Research, AI for Art and Education, AI for World Simulation, and AI for Trading, as well as robotics, \textbf{city-scale simulation}, and community and housing design. Taken together, the work spans AI, robotics, graphics, and blockchain. This combination of industry delivery and venture building reflects a practical, entrepreneurial approach to moving research into deployed systems. \textbf{Public demos and system descriptions are available at \href{https://www.arthurlirui.com}{arthurlirui.com}}.
 
-Teaching and mentoring are central to what I would do at NUD. As a Ph.D. advisor at Pengcheng National Laboratory, I supervise doctoral students with partner universities, all achieve first-author paper at top-tier conference. 
-%Their first-author papers have been accepted at AAAI 2027, ECCV 2026, ICME 2026, and ICIP 2025. 
-I have taught Stochastic Processes at KAUST and Signals and Systems at USTC. I am ready to teach traditional ECE courses such as these, and I am also ready to lead project-based courses. For example, I can guide student teams to build entrepreneurship demos with AI, or lead research groups through complex venture projects from idea to delivery. My approach is to give students a solid foundation in the standard body of knowledge, then use research projects to teach them how to solve real problems with AI systems and how to keep learning beyond any textbook or course. 
-%The platforms I build, from an immersive painting-tour application to an AI-driven historical wargame sandbox, exist for this purpose. 
-I believe knowledge earned from real problems stays with you and keeps growing. What you learn solving one problem often helps you later with another that seems hard and confusing.
+Teaching and mentoring are central to what I would do at NUD. At the PhD level, supervision at Pengcheng National Laboratory includes doctoral students with partner universities, whose first-author papers have appeared at top-tier conferences. Teaching experience includes serving as a teaching assistant for Stochastic Processes at KAUST and Signals and Systems at USTC. Research seminars are also designed and run in group meetings, where students present, critique, and refine their work. I am prepared to design and teach traditional Electrical and Computer Engineering courses and to lead future project-based courses. For example, student teams can be guided to build entrepreneurship demos with AI, and research groups can be led through complex venture projects from idea to delivery. The approach is to give students a solid foundation in the standard body of knowledge, then use research projects to teach them how to solve real problems with AI systems and how to keep learning beyond any textbook or course. Knowledge earned from real problems stays with you and keeps growing. What you learn solving one problem often helps you later with another that seems hard and confusing.
 
-At NUD, I would build a research program in city-scale digital twins and embodied AI within Future Cities and Communities. I would also help design project-based programs in which student teams deliver deployable systems in partnership with Dubai's logistics, infrastructure, and media industries. Beyond research and program design, I can help NUD from day one with the practical infrastructure a new institute requires. I have set up and maintained GPU workstations and networking for my projects, and have built and deployed public demo and project websites. At NUD, I am prepared to help establish research computing infrastructure, reproducible software and data practices, public-facing demo platforms, and the operational routines that enable a new institute to function. I joined Pengcheng National Laboratory when it was still a young national laboratory and helped develop new research directions, teams, and platforms. I would contribute in the same way at NUD. As President Van der Chijs has observed, building a university from the ground up is an exceptionally rare opportunity. It is also the environment in which I do my best work. I am seeking not a conventional faculty appointment, but a role in shaping the institution from its inception. %I would welcome a confidential conversation about how I can contribute to the Future Cities and Communities Institute. 
-Thank you for your consideration.
+At NUD, my contribution would begin with a research program in \textbf{city-scale digital twins} and \textbf{embodied AI} within Future Cities and Communities. I would continue and extend current work on \textbf{immersive communication} and \textbf{real-time dynamic 3D reconstruction} toward \textbf{city-scale modeling and simulation}, with the goal of supporting better city and community planning and management. This direction fits the Institute's agenda and connects naturally to project-based programs with Dubai's logistics, infrastructure, and media industries. 
+Inter-university collaboration is another channel I would bring: existing working relationships with KAUST, Stanford, Princeton, HKU, Shenzhen University, HIT Shenzhen, and Pengcheng National Laboratory can develop into student exchange, joint supervision, and co-funded research programs.
+I also have extensive experience in proposal development and government-facing demonstrations, which can support NUD's institution building and external engagement.
+With hands-on experience as a computing-cluster engineer across GPU servers, camera clusters, networking, and website maintenance, I can help establish HPC and GPU infrastructure, 3D and interactive virtual campus, public-facing websites, and the operational systems a new institute needs.
+%Joining Pengcheng National Laboratory when it was still young meant helping establish new research directions, teams, and platforms, an experience directly relevant to NUD's founding stage. 
+As President Van der Chijs has observed, building a university from the ground up is an exceptionally rare opportunity. It is also the setting in which I can contribute most fully. The appointment I seek is less a conventional faculty position than a responsibility to help shape an institution at its founding. 
+I would welcome a confidential conversation about how my research, teaching, and institution-building experience can serve the Future Cities and Communities Institute and NUD's wider ambitions.
+
+I firmly believe that my research in computer graphics and computer vision, my venture work in city-scale simulation and 3D reconstruction, and my hands-on experience with GPU servers align closely with NUD's agenda and with the Future Cities and Communities Institute. This combination of research depth and practical execution would also help establish the infrastructure and foundations that a new university needs during its founding years. Thank you for your consideration.
 \end{cvletter}
 
 %-------------------------------------------------------------------------------
